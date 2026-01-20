@@ -1,0 +1,94 @@
+import React, { useContext } from 'react'
+import { BsCurrencyDollar } from 'react-icons/bs'
+import { GoDotFill } from "react-icons/go";
+import { IoIosMore } from 'react-icons/io';
+import { DropDownListComponent } from '@syncfusion/ej2-react-dropdowns';
+
+import { Stacked, Pie , Button,SparkLine} from '../components'
+
+import { earningData, medicalproBranding, recentTransactions, weeklyStats, dropdownData, SparklineAreaData, ecomPieChartData } from '../data/dummy';
+import StateContext from '../context/ContextProvider';
+const Ecommerce = () => {2
+  const {currentColor} = useContext(StateContext)
+  return (
+    <div className="mt-12">
+    <div className="flex flex-wrap lg:flex-nowrap justify-center ">
+      <div className="bg-white dark:text-gray-200 dark:bg-secondary-dark-bg h-44 rounded-xl w-full lg:w-80 p-8 pt-9 m-3 bg-hero-pattern bg-no-repeat bg-cover bg-center">
+        <div className="flex justufy-between items-center">
+          <div>
+            <p className="font-bold text-gray-400">Earning</p>
+            <p className="text-2xl">$62,447</p>
+          </div>
+        </div>
+        <div className="mt-6">
+        <button type='button' style={{backgroundColor: currentColor}} className={'p-2 hover:drop-shadow-xl text-white  rounded-[10px]'}>
+        Download
+    </button>
+        </div>
+      </div>
+      <div className="flex flex-wrap justify-center items-center m-3 gap-1">
+        {earningData.map((item) => (
+          <div className="bg-white dark:bg-secondary-dark-bg md:w-56 p-4 pt-9 rounded-2xl" key={item.title}>
+            <button type='button' style={{color : item.iconColor, background : item.iconBg}} className='text-2xl opacity-0.9 p-4 hover:drop-shadow-xl rounded-full '> {item.icon} </button>
+            <p className="mt-3">
+              <span className='text-lg font-semibold dark:text-gray-200'>{item.amount}</span>
+              <span className={`text-sm text-${item.pcColor} ml-2`}>{item.percentage}</span>
+            </p>
+            <p className="text-sm text-gray-400 mt-1">{item.title}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* REVENUE SECTION */}
+    <div className="flex flex-wrap gap-10 justify-center ">
+      <div className="bg-white dark:text-gray-200 dark:bg-secondary-dark-bg m-3 p-4 rounded-2xl md:w-780">
+        <div className="flex justify-between">
+          <p className='font-semibold text-xl'>Revenuw Updates</p>
+          <div className="flex item-center gap-3">
+            <p className="flex items-center gap-2 text-gray-600 hover:drop-shadow-xl">
+              <span className=""><GoDotFill/></span>
+              <span className="">Expense</span>
+            </p>
+            <p className="flex items-center gap-2 text-green-500 hover:drop-shadow-xl">
+              <span className=""><GoDotFill/></span>
+              <span className="">Budget</span>
+            </p>
+          </div>
+        </div>
+        <div className="mt-10 flex gap-10 flex-wrap justify-center">
+          <div className="border-r-1 border-color m-4 pr-10">
+            <div>
+              <p>
+                <span className='text-3xl font-semibold'>$93,892</span> 
+                <span className="bg-green-500 rounded-full hover:drop-shadow-xl ml-3 text-white p-1.5">23%</span>
+              </p>
+              <p className='text-gray-500 mt-1'>Budget</p>
+            </div>
+            <div className='mt-5'>
+              <p>
+                <span className='text-3xl font-semibold'>$48,487</span>
+              </p>
+              <p className='text-gray-500 mt-1'>Expense</p>
+            </div>
+            <div className="mt-5">
+              <SparkLine
+              bgColor={currentColor} 
+              currentColor = {currentColor}
+              id = 'line-sparkline'
+              type='Line'
+              data={SparklineAreaData}
+              color={currentColor}/>  
+            </div>
+          </div>
+          <div>
+            <Stacked width='320px' height='360px'/>
+          </div>
+        </div>
+       </div>
+     </div>
+    </div>
+  )
+}
+
+export default Ecommerce
